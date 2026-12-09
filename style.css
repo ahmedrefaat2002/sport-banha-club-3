@@ -1,0 +1,1523 @@
+:root {
+    color-scheme: light;
+    --green-950: #10291f;
+    --green-900: #173a2b;
+    --green-800: #20543b;
+    --green-700: #2e704b;
+    --green-100: #e7eee6;
+    --yellow: #f2c94c;
+    --yellow-dark: #d9ad28;
+    --cream: #f7f5ed;
+    --paper: #fffef9;
+    --ink: #1c2b22;
+    --muted: #68756c;
+    --line: #e3e7df;
+    --shadow: 0 18px 48px rgba(16, 41, 31, 0.1);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Montserrat", "Cairo", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: "Montserrat", "Cairo", sans-serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--yellow-dark);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(1160px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: 96px;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--green-700);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+}
+
+.section-heading h2,
+.about-content h2,
+.membership-content h2,
+.contact-content h2 {
+    color: var(--green-950);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+
+.section-heading > p {
+    margin-top: 14px;
+    color: var(--muted);
+}
+
+/* Header */
+.header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    background: rgba(255, 254, 249, 0.96);
+    border-bottom: 1px solid rgba(32, 84, 59, 0.1);
+    backdrop-filter: blur(14px);
+}
+
+.navbar {
+    display: flex;
+    min-height: 82px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.club-logo {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 auto;
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo-text {
+    display: grid;
+    line-height: 1.2;
+}
+
+.logo-text strong {
+    color: var(--green-900);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.logo-text small {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2vw, 26px);
+}
+
+.nav-links a,
+.footer-links a {
+    transition: color 180ms ease;
+}
+
+.nav-links a {
+    color: #435248;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.nav-links a:hover,
+.footer-links a:hover {
+    color: var(--green-700);
+}
+
+.nav-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.language-btn,
+.menu-toggle {
+    display: inline-block;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--green-900);
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.language-btn {
+    min-width: 106px;
+    width: auto;
+}
+
+.menu-toggle {
+    display: none;
+    place-items: center;
+}
+
+.btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 800;
+    line-height: 1.2;
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: var(--green-950);
+}
+
+.btn-primary:hover {
+    border-color: var(--yellow-dark);
+    background: var(--yellow-dark);
+}
+
+.btn-outline {
+    border-color: rgba(255, 254, 249, 0.72);
+    background: rgba(255, 254, 249, 0.06);
+    color: var(--paper);
+}
+
+.btn-outline:hover {
+    background: var(--paper);
+    color: var(--green-950);
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    display: flex;
+    min-height: min(690px, calc(100svh - 82px));
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--green-950);
+    background-image: url("images/banha-home.jpg");
+    background-position: center 45%;
+    background-size: cover;
+    color: var(--paper);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 34, 24, 0.94) 0%, rgba(16, 41, 31, 0.78) 48%, rgba(16, 41, 31, 0.2) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding-block: 100px 130px;
+    animation: hero-enter 700ms ease-out both;
+}
+
+.hero-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--yellow);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.17em;
+}
+
+.hero h1 {
+    max-width: 760px;
+    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 1.02;
+}
+
+.hero-content > p {
+    max-width: 590px;
+    margin-top: 22px;
+    color: rgba(255, 254, 249, 0.82);
+    font-size: clamp(1rem, 1.8vw, 1.14rem);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.hero-bottom {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-top: 1px solid rgba(255, 254, 249, 0.22);
+    background: rgba(16, 41, 31, 0.42);
+}
+
+.hero-bottom-inner {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: rgba(255, 254, 249, 0.88);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+/* Quick info and about */
+.quick-info {
+    position: relative;
+    z-index: 2;
+    background: var(--green-900);
+    color: var(--paper);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.info-item {
+    display: flex;
+    min-height: 116px;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 30px;
+}
+
+.info-item + .info-item {
+    border-left: 1px solid rgba(255, 254, 249, 0.16);
+}
+
+.info-number {
+    color: var(--yellow);
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+}
+
+.info-item h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.info-item p {
+    margin-top: 3px;
+    color: rgba(255, 254, 249, 0.64);
+    font-size: 0.78rem;
+}
+
+.about-section {
+    background: var(--cream);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: clamp(44px, 8vw, 100px);
+}
+
+.about-image {
+    position: relative;
+    min-height: 440px;
+}
+
+.about-image > img {
+    width: 100%;
+    height: 440px;
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+
+.image-caption {
+    position: absolute;
+    right: -20px;
+    bottom: 24px;
+    display: grid;
+    gap: 2px;
+    min-width: 190px;
+    padding: 17px 22px;
+    border-radius: 12px;
+    background: var(--yellow);
+    color: var(--green-950);
+    box-shadow: var(--shadow);
+}
+
+.image-caption strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.image-caption span {
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+}
+
+.about-content h2 {
+    max-width: 560px;
+}
+
+.about-content p,
+.membership-content > p,
+.contact-content > div > p {
+    margin-top: 18px;
+    color: var(--muted);
+}
+
+.text-link {
+    display: inline-flex;
+    margin-top: 24px;
+    color: var(--green-700);
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.text-link:hover {
+    color: var(--green-950);
+}
+
+/* Sports */
+.sports-section {
+    background: var(--paper);
+}
+
+.sports-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.sport-card {
+    position: relative;
+    min-height: 300px;
+    overflow: hidden;
+    border: 1px solid rgba(16, 41, 31, 0.08);
+    border-radius: var(--radius);
+    background: var(--green-900);
+    transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.sport-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--yellow);
+    box-shadow: var(--shadow);
+}
+
+.sport-card > img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    transition: transform 450ms ease;
+}
+
+.sport-card:hover > img {
+    transform: scale(1.05);
+}
+
+.sport-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    background: linear-gradient(180deg, transparent 20%, rgba(10, 31, 22, 0.88) 100%);
+    color: var(--paper);
+}
+
+.sport-overlay > span {
+    color: var(--yellow);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.sport-overlay h3 {
+    margin-top: 5px;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.sport-overlay p {
+    color: rgba(255, 254, 249, 0.78);
+    font-size: 0.84rem;
+}
+
+/* Schedule and matches */
+.schedule-section {
+    background: var(--cream);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: 0 8px 28px rgba(16, 41, 31, 0.04);
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+}
+
+.schedule-table th,
+.schedule-table td {
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+
+.schedule-table th:first-child,
+.schedule-table td:first-child {
+    width: 22%;
+}
+
+.schedule-table th:nth-child(2),
+.schedule-table td:nth-child(2) {
+    width: 31%;
+}
+
+.schedule-table th:last-child,
+.schedule-table td:last-child {
+    width: 47%;
+}
+
+.schedule-table th {
+    background: var(--green-900);
+    color: var(--paper);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.schedule-table td {
+    color: #46564b;
+    font-size: 0.86rem;
+}
+
+.schedule-contact {
+    display: inline;
+    color: var(--green-800);
+    font-weight: 700;
+}
+
+.schedule-contact:hover {
+    color: var(--green-700);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.schedule-note {
+    display: block;
+    color: var(--muted);
+}
+
+.schedule-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.schedule-table tbody tr:hover {
+    background: #fbfaf4;
+}
+
+.matches-section {
+    background: var(--paper);
+}
+
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.match-card {
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(247, 245, 237, 0.78);
+    box-shadow: 0 12px 32px rgba(16, 41, 31, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.match-status,
+.news-category {
+    color: var(--green-700);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block: 26px 20px;
+}
+
+.team {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.team strong {
+    color: var(--green-950);
+    font-size: 0.82rem;
+}
+
+.team-icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green-900);
+    color: var(--yellow);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.team-icon.opponent {
+    background: #e3e7df;
+    color: var(--muted);
+}
+
+.vs,
+.score {
+    color: var(--green-700);
+    font-size: 0.83rem;
+    font-weight: 800;
+}
+
+.match-card > p {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.match-feed-status {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+/* Membership, booking and contact forms */
+.membership-section {
+    background: var(--green-950);
+    color: var(--paper);
+}
+
+.membership-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    align-items: center;
+    gap: clamp(40px, 8vw, 100px);
+}
+
+.membership-content .section-label {
+    color: var(--yellow);
+}
+
+.membership-content h2 {
+    color: var(--paper);
+}
+
+.membership-content > p {
+    color: rgba(255, 254, 249, 0.72);
+}
+
+.membership-benefits {
+    display: grid;
+    gap: 11px;
+    margin-top: 28px;
+    list-style: none;
+}
+
+.membership-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: rgba(255, 254, 249, 0.9);
+    font-size: 0.9rem;
+}
+
+.membership-benefits li::before {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--green-950);
+    content: "✓";
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+.form-card {
+    display: grid;
+    gap: 12px;
+    padding: clamp(24px, 4vw, 38px);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 254, 249, 0.86);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.form-card h3 {
+    margin-bottom: 6px;
+    color: var(--green-950);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.payment-notice {
+    padding: 12px 14px;
+    border: 1px solid rgba(217, 173, 40, 0.45);
+    border-radius: 9px;
+    background: #fbf5df;
+    color: #665115;
+    font-size: 0.78rem;
+}
+
+label {
+    color: var(--green-950);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #dce2d9;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.86rem;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #929b93;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--green-700);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(46, 112, 75, 0.12);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.form-message {
+    min-height: 1.3em;
+    color: var(--green-700);
+    font-size: 0.82rem;
+}
+
+.booking-section {
+    background: var(--cream);
+}
+
+.booking-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: clamp(22px, 4vw, 38px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(255, 254, 249, 0.82);
+    box-shadow: 0 8px 28px rgba(16, 41, 31, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.form-group {
+    display: grid;
+    gap: 8px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.news-section {
+    background: var(--paper);
+}
+
+.news-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin: -12px 0 30px;
+}
+
+.news-filter {
+    padding: 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--green-900);
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.news-filter:hover,
+.news-filter.is-active {
+    border-color: var(--green-900);
+    background: var(--green-900);
+    color: var(--paper);
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.news-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(255, 254, 249, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.news-card[hidden] {
+    display: none;
+}
+
+.news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.news-card > img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.news-content {
+    padding: 22px;
+}
+
+.news-content h3 {
+    margin-top: 8px;
+    color: var(--green-950);
+    font-size: 1.12rem;
+    font-weight: 800;
+}
+
+.news-content p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.news-source-note {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+.contact-section {
+    background: var(--green-100);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr;
+    align-items: center;
+    gap: clamp(36px, 8vw, 100px);
+}
+
+.contact-intro {
+    min-width: 0;
+}
+
+.club-details {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.club-detail h3,
+.branch-hours h3 {
+    color: var(--green-950);
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.club-detail address,
+.club-detail a,
+.branch-hours p {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-style: normal;
+    overflow-wrap: anywhere;
+}
+
+.club-detail a,
+.branch-hours a {
+    color: var(--green-800);
+    font-weight: 700;
+}
+
+.branch-hours {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--yellow-dark);
+    border-radius: 0 10px 10px 0;
+    background: rgba(255, 254, 249, 0.72);
+    box-shadow: 0 8px 24px rgba(16, 41, 31, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.branch-hours p {
+    margin-top: 9px;
+}
+
+.branch-hours p:first-of-type {
+    margin-top: 6px;
+}
+
+.branch-hours strong {
+    color: var(--green-950);
+}
+
+[dir="rtl"] .branch-hours {
+    border-right: 4px solid var(--yellow-dark);
+    border-left: 0;
+    border-radius: 10px 0 0 10px;
+}
+
+.contact-form {
+    display: grid;
+    gap: 12px;
+}
+
+.contact-form .btn {
+    justify-self: start;
+}
+
+/* Footer */
+.footer {
+    padding-top: 64px;
+    background: var(--green-950);
+    color: var(--paper);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+}
+
+.footer-brand .club-logo {
+    margin-bottom: 16px;
+}
+
+.footer-brand h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.footer-brand p {
+    margin-top: 6px;
+    color: rgba(255, 254, 249, 0.62);
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 10px;
+}
+
+.footer-links h4 {
+    margin-bottom: 5px;
+    color: var(--yellow);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.footer-links a {
+    color: rgba(255, 254, 249, 0.72);
+    font-size: 0.82rem;
+}
+
+.footer-bottom {
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-top: 1px solid rgba(255, 254, 249, 0.15);
+    color: rgba(255, 254, 249, 0.58);
+    font-size: 0.72rem;
+}
+
+/* Arabic layout */
+[dir="rtl"] body {
+    font-family: "Cairo", "Montserrat", sans-serif;
+}
+
+[dir="rtl"] .schedule-table {
+    text-align: right;
+}
+
+[dir="rtl"] .hero-overlay {
+    background: linear-gradient(270deg, rgba(10, 34, 24, 0.94) 0%, rgba(16, 41, 31, 0.78) 48%, rgba(16, 41, 31, 0.2) 100%);
+}
+
+@media (max-width: 1050px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        padding-block: 12px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 8px 0 4px;
+        scrollbar-width: thin;
+    }
+
+    .nav-links a {
+        flex: 0 0 auto;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    [dir="rtl"] .nav-actions {
+        margin-right: auto;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .container {
+        width: min(100% - 36px, 600px);
+    }
+
+    .section {
+        padding-block: 72px;
+    }
+
+    .hero {
+        min-height: 610px;
+        background-position: 58% center;
+    }
+
+    .menu-toggle {
+        display: inline-grid;
+    }
+
+    .nav-links {
+        display: none;
+        order: 3;
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        overflow: visible;
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 10px 8px;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(90deg, rgba(10, 34, 24, 0.93), rgba(16, 41, 31, 0.68));
+    }
+
+    .hero-content {
+        padding-block: 82px 120px;
+    }
+
+    .hero-bottom-inner {
+        min-height: 54px;
+        font-size: 0.61rem;
+        letter-spacing: 0.07em;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        padding-block: 8px;
+    }
+
+    .info-item {
+        min-height: 86px;
+        padding: 16px 4px;
+    }
+
+    .info-item + .info-item {
+        border-top: 1px solid rgba(255, 254, 249, 0.16);
+        border-left: 0;
+    }
+
+    .about-grid,
+    .membership-grid,
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .about-image,
+    .about-image > img {
+        min-height: 330px;
+        height: 330px;
+    }
+
+    .image-caption {
+        right: 12px;
+        bottom: 14px;
+    }
+
+    .sports-grid,
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sport-card,
+    .sport-card > img {
+        min-height: 260px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 34px 24px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .club-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .logo-text strong {
+        font-size: 0.83rem;
+    }
+
+    .logo-text small {
+        font-size: 0.54rem;
+    }
+
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .nav-actions > .btn {
+        min-height: 42px;
+        padding: 10px 13px;
+        font-size: 0.75rem;
+    }
+
+    .language-btn {
+        min-width: 84px;
+        min-height: 38px;
+        padding-inline: 6px;
+        font-size: 0.7rem;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.6rem, 13vw, 4rem);
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-bottom-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding-block: 8px;
+    }
+
+    .sports-grid,
+    .news-grid,
+    .matches-grid,
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+
+    .sport-card,
+    .sport-card > img {
+        min-height: 280px;
+    }
+
+    .match-card {
+        padding: 22px 16px;
+    }
+
+    .teams {
+        gap: 6px;
+    }
+
+    .team strong {
+        font-size: 0.72rem;
+    }
+
+    .team-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+        padding: 14px 16px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@keyframes hero-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 550ms ease var(--reveal-delay, 0ms),
+        transform 550ms ease var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --green-950: #10291f;
+        --green-900: #173a2b;
+        --green-800: #8fc9a0;
+        --green-700: #91d2a4;
+        --green-100: #26382d;
+        --cream: #121a15;
+        --paper: #19241d;
+        --ink: #e8efe9;
+        --muted: #aab8ad;
+        --line: #35483a;
+        --shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+    }
+
+    .header {
+        background: rgba(18, 26, 21, 0.96);
+        border-bottom-color: var(--line);
+    }
+
+    .logo-text strong,
+    .logo-text small,
+    .nav-links a,
+    .section-heading h2,
+    .about-content h2,
+    .contact-content h2,
+    .club-detail h3,
+    .branch-hours h3,
+    .branch-hours strong,
+    .form-card h3,
+    .team strong,
+    .news-content h3,
+    label {
+        color: var(--ink);
+    }
+
+    .language-btn,
+    .menu-toggle {
+        border-color: var(--line);
+        color: var(--ink);
+    }
+
+    .hero {
+        color: #fffef9;
+    }
+
+    .quick-info {
+        color: #fffef9;
+    }
+
+    .sport-overlay {
+        color: #fffef9;
+    }
+
+    .schedule-table th {
+        color: #fffef9;
+    }
+
+    .schedule-table td {
+        color: #c4d0c7;
+    }
+
+    .schedule-table tbody tr:hover {
+        background: #202d24;
+    }
+
+    .team-icon.opponent {
+        background: #34463a;
+        color: #d3ded5;
+    }
+
+    .membership-section {
+        color: #fffef9;
+    }
+
+    .membership-content h2 {
+        color: #fffef9;
+    }
+
+    .form-card {
+        color: var(--ink);
+    }
+
+    input,
+    select,
+    textarea {
+        border-color: var(--line);
+        background: #202c24;
+        color: var(--ink);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: #98a79b;
+    }
+
+    .branch-hours {
+        background: #202c24;
+    }
+
+    .match-card,
+    .form-card,
+    .booking-form,
+    .news-card {
+        border-color: rgba(206, 225, 211, 0.16);
+        background: rgba(25, 36, 29, 0.82);
+    }
+
+    .news-filter {
+        border-color: var(--line);
+        background: var(--paper);
+        color: var(--ink);
+    }
+
+    .news-filter:hover,
+    .news-filter.is-active {
+        border-color: var(--green-900);
+        background: var(--green-900);
+        color: #fffef9;
+    }
+
+    .footer {
+        color: #fffef9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-content {
+        animation: none;
+    }
+
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
